@@ -1,6 +1,6 @@
 """Dependency-free Python SDK for the Financial Modeling Prep API."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from fmp._config import get_api_key, set_api_key
 from fmp._exceptions import FMPError, AuthenticationError, APIError
