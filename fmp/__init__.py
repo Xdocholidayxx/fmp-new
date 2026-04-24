@@ -4,7 +4,17 @@ __version__ = "0.1.0"
 
 from fmp._config import get_api_key, set_api_key
 from fmp._exceptions import FMPError, AuthenticationError, APIError
-from fmp.batch_quote import batch_quote
+from fmp.quote import (
+    aftermarket_quote,
+    aftermarket_trade,
+    batch_aftermarket_quote,
+    batch_aftermarket_trade,
+    batch_quote,
+    batch_quote_short,
+    quote,
+    quote_short,
+    stock_price_change,
+)
 from fmp.charts import (
     chart_dividend_adjusted,
     chart_full,
@@ -58,7 +68,15 @@ __all__ = [
     "AuthenticationError",
     "APIError",
     # Quotes
+    "aftermarket_quote",
+    "aftermarket_trade",
+    "batch_aftermarket_quote",
+    "batch_aftermarket_trade",
     "batch_quote",
+    "batch_quote_short",
+    "quote",
+    "quote_short",
+    "stock_price_change",
     # Charts
     "chart_dividend_adjusted",
     "chart_full",
