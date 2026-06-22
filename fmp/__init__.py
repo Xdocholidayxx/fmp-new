@@ -38,7 +38,14 @@ from fmp.insider import (
     insider_trading_statistics,
     insider_trading_transaction_types,
 )
-from fmp.market import exchange_market_hours
+from fmp.market import exchange_market_hours, sector_performance_snapshot
+from fmp.economics import (
+    economic_calendar,
+    economic_indicators,
+    market_risk_premium,
+    treasury_rates,
+)
+from fmp.news import stock_news
 from fmp.company import (
     company_notes,
     delisted_companies,
@@ -110,6 +117,14 @@ __all__ = [
     "stock_peers",
     # Market
     "exchange_market_hours",
+    "sector_performance_snapshot",
+    # Economics
+    "economic_calendar",
+    "economic_indicators",
+    "market_risk_premium",
+    "treasury_rates",
+    # News
+    "stock_news",
     # Insider trading
     "acquisition_ownership",
     "insider_trading_by_reporting_name",
