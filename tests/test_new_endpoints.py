@@ -104,6 +104,92 @@ class NewEndpointTests(unittest.TestCase):
 
         get.assert_called_once_with("market-risk-premium")
 
+    def test_etf_holdings_params(self) -> None:
+        with patch("fmp.funds.get", return_value=[]) as get:
+            self.assertEqual(fmp.etf_holdings("SPY"), [])
+
+        get.assert_called_once_with("etf/holdings", {"symbol": "SPY"})
+
+    def test_etf_info_params(self) -> None:
+        with patch("fmp.funds.get", return_value=[]) as get:
+            self.assertEqual(fmp.etf_info("SPY"), [])
+
+        get.assert_called_once_with("etf/info", {"symbol": "SPY"})
+
+    def test_etf_country_weightings_params(self) -> None:
+        with patch("fmp.funds.get", return_value=[]) as get:
+            self.assertEqual(fmp.etf_country_weightings("SPY"), [])
+
+        get.assert_called_once_with("etf/country-weightings", {"symbol": "SPY"})
+
+    def test_etf_asset_exposure_params(self) -> None:
+        with patch("fmp.funds.get", return_value=[]) as get:
+            self.assertEqual(fmp.etf_asset_exposure("AAPL"), [])
+
+        get.assert_called_once_with("etf/asset-exposure", {"symbol": "AAPL"})
+
+    def test_etf_sector_weightings_params(self) -> None:
+        with patch("fmp.funds.get", return_value=[]) as get:
+            self.assertEqual(fmp.etf_sector_weightings("SPY"), [])
+
+        get.assert_called_once_with("etf/sector-weightings", {"symbol": "SPY"})
+
+    def test_fund_disclosure_holders_latest_params(self) -> None:
+        with patch("fmp.funds.get", return_value=[]) as get:
+            self.assertEqual(fmp.fund_disclosure_holders_latest("AAPL"), [])
+
+        get.assert_called_once_with(
+            "funds/disclosure-holders-latest", {"symbol": "AAPL"}
+        )
+
+    def test_fund_disclosure_params(self) -> None:
+        with patch("fmp.funds.get", return_value=[]) as get:
+            self.assertEqual(
+                fmp.fund_disclosure(
+                    "VWO",
+                    2023,
+                    4,
+                    cik="0000857489",
+                ),
+                [],
+            )
+
+        get.assert_called_once_with(
+            "funds/disclosure",
+            {
+                "symbol": "VWO",
+                "year": "2023",
+                "quarter": "4",
+                "cik": "0000857489",
+            },
+        )
+
+    def test_fund_disclosure_holders_search_params(self) -> None:
+        with patch("fmp.funds.get", return_value=[]) as get:
+            self.assertEqual(
+                fmp.fund_disclosure_holders_search(
+                    "Federated Hermes Government Income Securities, Inc."
+                ),
+                [],
+            )
+
+        get.assert_called_once_with(
+            "funds/disclosure-holders-search",
+            {"name": "Federated Hermes Government Income Securities, Inc."},
+        )
+
+    def test_fund_disclosure_dates_params(self) -> None:
+        with patch("fmp.funds.get", return_value=[]) as get:
+            self.assertEqual(
+                fmp.fund_disclosure_dates("VWO", cik="0000036405"),
+                [],
+            )
+
+        get.assert_called_once_with(
+            "funds/disclosure-dates",
+            {"symbol": "VWO", "cik": "0000036405"},
+        )
+
     def test_new_endpoints_are_exported(self) -> None:
         for name in (
             "treasury_rates",
@@ -112,6 +198,15 @@ class NewEndpointTests(unittest.TestCase):
             "economic_indicators",
             "economic_calendar",
             "market_risk_premium",
+            "etf_holdings",
+            "etf_info",
+            "etf_country_weightings",
+            "etf_asset_exposure",
+            "etf_sector_weightings",
+            "fund_disclosure_holders_latest",
+            "fund_disclosure",
+            "fund_disclosure_holders_search",
+            "fund_disclosure_dates",
         ):
             with self.subTest(name=name):
                 self.assertIn(name, fmp.__all__)

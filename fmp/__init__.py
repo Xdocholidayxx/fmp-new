@@ -46,6 +46,17 @@ from fmp.economics import (
     treasury_rates,
 )
 from fmp.news import stock_news
+from fmp.funds import (
+    etf_asset_exposure,
+    etf_country_weightings,
+    etf_holdings,
+    etf_info,
+    etf_sector_weightings,
+    fund_disclosure,
+    fund_disclosure_dates,
+    fund_disclosure_holders_latest,
+    fund_disclosure_holders_search,
+)
 from fmp.company import (
     company_notes,
     delisted_companies,
@@ -125,6 +136,16 @@ __all__ = [
     "treasury_rates",
     # News
     "stock_news",
+    # ETF & mutual funds
+    "etf_asset_exposure",
+    "etf_country_weightings",
+    "etf_holdings",
+    "etf_info",
+    "etf_sector_weightings",
+    "fund_disclosure",
+    "fund_disclosure_dates",
+    "fund_disclosure_holders_latest",
+    "fund_disclosure_holders_search",
     # Insider trading
     "acquisition_ownership",
     "insider_trading_by_reporting_name",
